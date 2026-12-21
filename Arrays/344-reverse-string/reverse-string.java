@@ -1,12 +1,15 @@
 class Solution {
+    public void recheck (char[] s ,int st,int en){
+        if(st>=en){
+            return;
+        }
+        char c = s[en];
+        s[en] = s[st];
+        s[st]=c;
+        recheck(s,st+1,en-1);
+    }
     public void reverseString(char[] s) {
         int st=0,en=s.length-1;
-        while(st<en){
-            char ch = s[en];
-            s[en]=s[st];
-            s[st]=ch;
-            st++;
-            en--;
-        }
+        recheck(s,st,en);
     }
 }
